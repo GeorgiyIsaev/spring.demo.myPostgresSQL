@@ -22,4 +22,8 @@ public class RecordingService {
     public List<RecordingMtO> findBySubjectMtO(SubjectMtO subject){
         return repository.findBySubject(subject);
     }
+
+    public RecordingMtO save(RecordingMtO recordingMtO){
+        return repository.save(recordingMtO);
+    }
 }

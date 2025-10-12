@@ -23,6 +23,7 @@ public class TestManyToOne {
 
     @PostConstruct
     public void init(){
+        testChangeByID();
       //  printAllRecording();
       //  printRecordingBySubject("pass19920");
        // printSubjectAndRecording("pass19920");
@@ -97,5 +98,14 @@ public class TestManyToOne {
         subjectMtO.addRecording(new RecordingMtO("Середина","13:30"));
         subjectMtO.addRecording(new RecordingMtO("Конец","16:00"));
         return subjectService.save(subjectMtO);
+    }
+
+    public void testChangeByID(){
+        String info = "ID Запись";
+        RecordingMtO recordingMtO = new RecordingMtO(info, "Сейчас");
+        recordingMtO.setId(12);
+        recordingService.save(recordingMtO);
+        System.out.println("После переписывания рекорда");
+        printAllRecording();
     }
 }

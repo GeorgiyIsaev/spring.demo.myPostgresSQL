@@ -71,7 +71,7 @@ public class RecordingMtO {
                 "id=" + id +
                 ", info='" + info + '\'' +
                 ", fixationTime='" + fixationTime + '\'' +
-                //", subject=" + subject +
+                ", subject=" + subject +
                 '}';
     }
 }
