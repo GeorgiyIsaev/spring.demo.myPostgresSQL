@@ -22,17 +22,17 @@ public class TestConsoleManyToMany {
 
     @PostConstruct
     private void init(){
-        System.out.println("Test Many to Many");
-        printAllGroup();
-        printAllSubject();
+      //  System.out.println("Test Many to Many");
+     //   printAllGroup();
+     //  printAllSubject();
 
 
-        System.out.println("СОЗДАНИЕ:");
-        GroupResearchMtM groupResearchMtM = createGroup("Расчетная группа", "Для проведения тестов");
-        printGroup("Базовая группа");
-        printGroup("Расчетная группа");
-        SubjectMtM subjectMtM = createSubject("ОБЪЕКТ17", "Варенков");
-        printSubject("ОБЪЕКТ17");
+       // System.out.println("СОЗДАНИЕ:");
+//GroupResearchMtM groupResearchMtM = createGroup("Расчетная группа", "Для проведения тестов");
+     //   printGroup("Базовая группа");
+//printGroup("Расчетная группа");
+    //    SubjectMtM subjectMtM = createSubject("ОБЪЕКТ17", "Варенков");
+      //  printSubject("ОБЪЕКТ17");
 
 
 //        System.out.println("ДОБАВЛЕНИЕ:");
@@ -41,9 +41,9 @@ public class TestConsoleManyToMany {
 //        printGroup("Базовая группа");
 
 
-        System.out.println("Изменение:");
-        SubjectMtM subjectChange = changeSubject("ОБЪЕКТ24", "Никодим", 80);
-        printSubject("ОБЪЕКТ24");
+     //   System.out.println("Изменение:");
+    //    SubjectMtM subjectChange = changeSubject("ОБЪЕКТ24", "Никодим", 80);
+    //    printSubject("ОБЪЕКТ24");
     }
 
     public void printAllGroup(){

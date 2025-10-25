@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<a href="/home">Menu</a>
+<hr>
+<h1>Создать подопытного</h1>
+
+<form th:method="POST" th:action="@{/mto/subject/create}" th:object="${subject}">
+    <label for="usernameId">Enter username: </label>
+    <input type="text" th:field="*{usernameId}" id="usernameId"/>
+    <div style="color:red" th:if="${#fields.hasErrors('usernameId')}" th:errors="*{usernameId}">usernameId error</div>
+    <br/>
+    <label for="firstName">Enter firstName: </label>
+    <input type="text" th:field="*{firstName}" id="firstName"/>
+    <div style="color:red" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}">firstName error</div>
+    <br/>
+    <label for="weight">Enter weight: </label>
+    <input type="text" th:field="*{weight}" id="weight"/>
+    <div style="color:red" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}">weight error</div>
+    <br/>
+    <input type="submit" value="Create!"/>
+</form>
+
+</body>
+</html>

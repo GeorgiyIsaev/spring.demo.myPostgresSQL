@@ -2,6 +2,8 @@ package spring.demo.myPostgresSQL.manyToOne.data;
 
 import jakarta.persistence.*;
 
+import java.util.Objects;
+
 @Entity
 @Table(name = "recording_mto")
 public class RecordingMtO {
@@ -71,7 +73,19 @@ public class RecordingMtO {
                 "id=" + id +
                 ", info='" + info + '\'' +
                 ", fixationTime='" + fixationTime + '\'' +
-                ", subject=" + subject +
+                //", subject=" + subject +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        RecordingMtO that = (RecordingMtO) o;
+        return Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 }

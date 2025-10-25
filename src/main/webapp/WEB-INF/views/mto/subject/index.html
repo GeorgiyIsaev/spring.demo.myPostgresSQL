@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<a href="/home">Menu</a>
+<hr>
+<h1>Отобразить подопытного</h1>
+<p th:text="${'ID: ' +subject.getId()}">VALUE</p>
+<p th:text="${'Firstname: ' +subject.getFirstName()}">VALUE</p>
+<p th:text="${'Username: ' + subject.getUsernameId()}">VALUE</p>
+
+<a th:href="@{/mto/subject/{id}/edit(id=${subject.getId()})}">Edit</a>
+<a th:href="@{/mto/subject/{id}/delete(id=${subject.getId()})}">Delete</a>
+<hr/>
+<h1>Записи</h1>
+<div th:each="recording : ${recordings}">
+<!--    <a th:href="@{/recording/{id}(id=${recording.getId()})}"-->
+<!--       th:text="${recording.getInfo()}">user</a>-->
+    <p style="display:inline" th:text="${recording.toString()}">VALUE </p>
+    <a th:href="@{/mto/recording/{id}/edit(id=${recording.getId()})}">Edit</a>
+</div>
+
+</body>
+</html>

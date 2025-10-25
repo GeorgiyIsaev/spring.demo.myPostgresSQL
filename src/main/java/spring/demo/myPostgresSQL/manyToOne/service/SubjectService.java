@@ -14,11 +14,11 @@ public class SubjectService {
         this.subjectMtORepository = subjectMtORepository;
     }
 
-    public List<SubjectMtO> getSubjectsAll(){
+    public List<SubjectMtO> findAll(){
         return subjectMtORepository.findAll();
     }
 
-    public SubjectMtO getByUserName(String username){
+    public SubjectMtO findByUserName(String username){
         return subjectMtORepository.findByUsernameId(username);
     }
 
@@ -26,5 +26,7 @@ public class SubjectService {
         return subjectMtORepository.save(subject);
     }
 
-
+    public void t(){
+        subjectMtORepository.findById(1);
+    }
 }

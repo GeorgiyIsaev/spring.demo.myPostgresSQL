@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<a href="/home">Menu</a>
+<hr>
+<h2>Все подопытные</h2>
+
+<div th:each="subjectMtO : ${subjects}">
+<!--    <a th:href="@{mto/subject/{id}(id=${subjectMtO.getId()})}"-->
+<!--       th:text="${subjectMtO.getUsernameId()+ ', ' + subjectMtO.getFirstName()}">user</a>-->
+    <a th:href="@{mto/subject/{id}(id=${subjectMtO.getId()})}"
+       th:text="${subjectMtO.info()}">user</a>
+</div>
+
+</body>
+</html>

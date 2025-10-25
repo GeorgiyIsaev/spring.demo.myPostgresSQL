@@ -2,8 +2,7 @@ package spring.demo.myPostgresSQL.manyToOne.data;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 
 @Entity
@@ -20,8 +19,9 @@ public class SubjectMtO {
     private Integer weight;
 
  //   @OneToMany(mappedBy = "subject", cascade = CascadeType.ALL)
-    @OneToMany(mappedBy = "subject")
-    private List<RecordingMtO> recordings;
+  //  @OneToMany(mappedBy = "subject", fetch = FetchType.EAGER)
+ @OneToMany(mappedBy = "subject")
+ private List<RecordingMtO> recordings = new ArrayList<>();
 
     public SubjectMtO() {
     }
@@ -40,9 +40,6 @@ public class SubjectMtO {
     }
 
     public void addRecording(RecordingMtO recordingMtO){
-        if(recordings == null){
-            recordings = new ArrayList<>();
-        }
         recordingMtO.setSubject(this);
         recordings.add(recordingMtO);
     }
@@ -88,13 +85,35 @@ public class SubjectMtO {
     }
 
     @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        SubjectMtO that = (SubjectMtO) o;
+        return Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
+
+    @Override
     public String toString() {
         return "SubjectMtO{" +
                 "id=" + id +
                 ", usernameId='" + usernameId + '\'' +
                 ", firstName='" + firstName + '\'' +
                 ", weight=" + weight +
-              //  ", recordings=" + recordings +
+              // ", recordings=" + recordings +
                 '}';
+    }
+
+    public String info(){
+       return "ID: " + getId() + " - " +
+                getFirstName() + " Вес: " + getWeight() +
+                "(USERNAME: " +
+                getUsernameId() + ") Записей: " +
+                getRecordings().size() + " шт."
+
+                ;
     }
 }
