@@ -66,4 +66,14 @@ public class MtoSubjectAndRecordingService {
         recordingMtORepository.delete(recordingMtO);
 
     }
+
+    public void addRecordingToSubject(int idSubject, RecordingMtO recordingMtO) {
+        SubjectMtO subjectMtO = subjectMtORepository.findById(idSubject).get();
+        recordingMtO.setSubject(subjectMtO);
+        recordingMtO.setId(null);
+        System.out.println(recordingMtO);
+
+
+        recordingMtORepository.save(recordingMtO);
+    }
 }

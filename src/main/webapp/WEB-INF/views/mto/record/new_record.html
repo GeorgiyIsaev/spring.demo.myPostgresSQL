@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
@@ -8,6 +8,34 @@
 <a href="/home">Menu</a>
 <hr>
 <h1>Создание новой записи</h1>
+<table>
+    <tr>
+        <td>ID</td>
+        <td>Имя субъекта</td>
+        <td>Username</td>
+        <td>Записей</td>
+    </tr>
+    <tr>
+        <td th:text="${subject.getId()}">ID</td>
+        <td th:text="${subject.getFirstName()}">Имя субъекта</td>
+        <td th:text="${subject.getUsernameId()}">Username</td>
+        <td th:text="${subject.getRecordings()?.size()}">Username</td>
+        <td>
+            <a th:href="@{/mto/subject/{id}(id=${subject.getId()})}"
+                >Открыть</a>
+        </td>
+    </tr>
+</table>
+<hr>
+<form th:method="PATCH" th:action="@{/mto/subject/{id}/add(id=${subject.getId()})}" th:object="${recording}">
+    <label for="info">Enter info: </label>
+    <input type="text" th:field="*{info}" id="info"/>
+    <br/>
+    <label for="fixationTime">Enter fixationTime: </label>
+    <input type="text" th:field="*{fixationTime}" id="fixationTime"/>
+    <br/>
+    <input type="submit" value="Создать!"/>
+</form>
 
 </body>
 </html>

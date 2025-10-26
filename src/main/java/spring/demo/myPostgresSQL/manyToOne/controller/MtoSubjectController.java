@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import spring.demo.myPostgresSQL.manyToOne.data.RecordingMtO;
 import spring.demo.myPostgresSQL.manyToOne.data.SubjectMtO;
 import spring.demo.myPostgresSQL.manyToOne.service.MtoSubjectAndRecordingService;
 
@@ -69,7 +70,7 @@ public class MtoSubjectController {
     }
 
     @GetMapping("/subject/create")
-    public String newPerson(Model model){
+    public String newSubject(Model model){
         model.addAttribute("subject", new SubjectMtO());
         return "mto/subject/new_subject";
     }
@@ -86,6 +87,30 @@ public class MtoSubjectController {
     @GetMapping("/subject/{id}/delete")
     public String deleteGet(@PathVariable("id") int id){
         mtoService.deleteSubject(id);
+        return "redirect:/mto";
+    }
+
+
+    @GetMapping("/subject/{id}/add")
+    public String newRecording(
+            @PathVariable("id") int id,
+            Model model){
+        model.addAttribute("recording", new RecordingMtO());
+        model.addAttribute("subject", mtoService.findSubjectById(id));
+        return "mto/record/new_record";
+    }
+    @PostMapping("/subject/{id}/add")
+    public String createRecording(
+            @PathVariable("id") int idSubject,
+            @ModelAttribute("person") RecordingMtO recordingMtO,
+            BindingResult bindingResult){
+//        SubjectMtO subjectMtO =  mtoService.findSubjectById(id);
+//        subjectMtO.addRecording(recordingMtO);
+//        if(bindingResult.hasErrors()){
+//            return  "mto/subject/new_subject";
+//        }
+       // mtoService.save(subjectMtO);
+        mtoService.addRecordingToSubject(idSubject, recordingMtO);
         return "redirect:/mto";
     }
 }

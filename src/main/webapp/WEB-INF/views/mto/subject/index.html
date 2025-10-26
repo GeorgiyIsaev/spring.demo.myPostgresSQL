@@ -16,6 +16,8 @@
 <a th:href="@{/mto/subject/{id}/delete(id=${subject.getId()})}">Delete</a>
 <hr/>
 <h1>Записи</h1>
+<a th:href="@{/mto/subject/{id}/add(id=${subject.getId()})}">Создать запись</a>
+
 <div th:each="recording : ${recordings}">
 <!--    <a th:href="@{/recording/{id}(id=${recording.getId()})}"-->
 <!--       th:text="${recording.getInfo()}">user</a>-->
