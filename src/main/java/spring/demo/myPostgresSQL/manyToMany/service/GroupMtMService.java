@@ -47,4 +47,16 @@ public class GroupMtMService {
         groupFind.addSubject(subjectFind);
         groupMtMRepository.save(groupFind);
     }
+
+    public void update(GroupResearchMtM groupResearchMtM) {
+        GroupResearchMtM groupFind = groupMtMRepository.findById(groupResearchMtM.getId()).get();
+        groupFind.setName(groupResearchMtM.getName());
+        groupFind.setInformation(groupResearchMtM.getInformation());
+        groupMtMRepository.save(groupFind);
+    }
+
+    public void delete(int id) {
+        GroupResearchMtM groupFind = groupMtMRepository.findById(id).get();
+        groupMtMRepository.delete(groupFind);
+    }
 }

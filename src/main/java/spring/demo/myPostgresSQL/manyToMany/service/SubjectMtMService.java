@@ -5,6 +5,7 @@ import spring.demo.myPostgresSQL.manyToMany.data.GroupResearchMtM;
 import spring.demo.myPostgresSQL.manyToMany.data.SubjectMtM;
 import spring.demo.myPostgresSQL.manyToMany.repository.GroupMtMRepository;
 import spring.demo.myPostgresSQL.manyToMany.repository.SubjectMtMRepository;
+import spring.demo.myPostgresSQL.manyToOne.data.RecordingMtO;
 
 import java.util.List;
 
@@ -47,5 +48,26 @@ public class SubjectMtMService {
             groupResearchMtM.addSubject(subjectMtM);
             groupMtMRepository.save(groupResearchMtM);
         }
+    }
+
+    public void update(SubjectMtM subjectMtM) {
+       // System.out.println(subjectMtM);
+       // System.out.println(subjectMtM.getGroupResearchMtMS());
+        SubjectMtM subjectFind = subjectMtMRepository.findById(subjectMtM.getId()).get();
+        //System.out.println(subjectFind);
+        //System.out.println(subjectFind.getGroupResearchMtMS());
+        subjectFind.setUsernameId(subjectMtM.getUsernameId());
+        subjectFind.setFirstName(subjectMtM.getFirstName());
+        subjectFind.setWeight(subjectMtM.getWeight());
+        subjectMtMRepository.save(subjectFind);
+    }
+
+    public void delete(int id){
+        SubjectMtM subjectFind = subjectMtMRepository.findById(id).get();
+        for(GroupResearchMtM groupResearchMtM : subjectFind.getGroupResearchMtMS()){
+            groupResearchMtM.getSubjects().remove(subjectFind);
+            groupMtMRepository.save(groupResearchMtM);
+        }
+        subjectMtMRepository.delete(subjectFind);
     }
 }

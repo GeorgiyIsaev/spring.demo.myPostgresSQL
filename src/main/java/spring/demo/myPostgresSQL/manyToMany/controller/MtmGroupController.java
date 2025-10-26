@@ -55,6 +55,7 @@ public class MtmGroupController {
     public String newGroup(
             @PathVariable("id") int id,
             Model model){
+        System.out.println("гет адд");
         model.addAttribute("subject", new SubjectMtM());
         model.addAttribute("id", id);
         return "mtm/group/add_subject";
@@ -68,6 +69,36 @@ public class MtmGroupController {
             return  "mto/group/add_subject";
         }
         groupMtMService.addSubjectToID(idSubject, subjectMtM.getUsernameId());
+        return "redirect:/mtm/group";
+    }
+
+    @GetMapping("/{id}/edit")
+    public String editGroup(
+            @PathVariable("id") int id,
+            Model model){
+        GroupResearchMtM groupResearchMtM = groupMtMService.findById(id);
+        model.addAttribute("group", groupResearchMtM);
+        model.addAttribute("subjects", groupResearchMtM.getSubjects());
+        model.addAttribute("id", id);
+        return "mtm/group/edit";
+    }
+    @PostMapping("/{id}/edit")
+    public String updateGroup(
+            @PathVariable("id") int idSubject,
+            @ModelAttribute("group") GroupResearchMtM groupResearchMtM,
+            BindingResult bindingResult){
+        if(bindingResult.hasErrors()){
+            return  "mto/group/edit";
+        }
+        groupMtMService.update(groupResearchMtM);
+
+       //groupMtMService.addSubjectToID(idSubject, subjectMtM.getUsernameId());
+        return "redirect:/mtm/group/{id}";
+    }
+
+    @GetMapping("/{id}/delete")
+    public String deleteGet(@PathVariable("id") int id){
+        groupMtMService.delete(id);
         return "redirect:/mtm/group";
     }
 

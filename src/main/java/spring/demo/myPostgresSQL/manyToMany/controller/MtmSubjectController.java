@@ -7,8 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import spring.demo.myPostgresSQL.manyToMany.data.GroupResearchMtM;
 import spring.demo.myPostgresSQL.manyToMany.data.SubjectMtM;
 import spring.demo.myPostgresSQL.manyToMany.service.SubjectMtMService;
-import spring.demo.myPostgresSQL.manyToOne.data.RecordingMtO;
-import spring.demo.myPostgresSQL.manyToOne.data.SubjectMtO;
+
 
 @Controller
 @RequestMapping("/mtm/subject")
@@ -43,9 +42,9 @@ public class MtmSubjectController {
     @PostMapping("/create")
     public String create(@ModelAttribute("subject") SubjectMtM subjectMtM,
                          BindingResult bindingResult){
-//        if(bindingResult.hasErrors()){
-//            return  "mto/subject/new_subject";
-//        }
+        if(bindingResult.hasErrors()){
+            return  "mtm/subject/new_subject";
+        }
         subjectMtMService.save(subjectMtM);
         return "redirect:/mtm/subject";
     }
@@ -64,11 +63,42 @@ public class MtmSubjectController {
             @PathVariable("id") int idSubject,
             @ModelAttribute("group") GroupResearchMtM groupResearchMtM,
                          BindingResult bindingResult){
-//        if(bindingResult.hasErrors()){
-//            return  "mto/subject/new_subject";
-//        }
+        if(bindingResult.hasErrors()){
+            return  "mtm/subject/add_group";
+        }
         subjectMtMService.addGroupToID(idSubject, groupResearchMtM.getName());
         return "redirect:/mtm/subject";
     }
 
+
+    @GetMapping("/{id}/edit")
+    public String editGroup(
+            @PathVariable("id") int id,
+            Model model){
+        SubjectMtM subjectMtM = subjectMtMService.findById(id);
+        model.addAttribute("groups", subjectMtM.getGroupResearchMtMS());
+        model.addAttribute("subject", subjectMtM);
+        model.addAttribute("id", id);
+        return "mtm/subject/edit";
+    }
+    @PostMapping("/{id}/edit")
+    public String updateGroup(
+            @PathVariable("id") int idSubject,
+            @ModelAttribute("subject") SubjectMtM subjectMtM,
+            BindingResult bindingResult){
+        System.out.println("900");
+        if(bindingResult.hasErrors()){
+            return  "mtm/subject/edit";
+        }
+
+        subjectMtMService.update(subjectMtM);
+        return "redirect:/mtm/subject/{id}";
+    }
+
+
+    @GetMapping("/{id}/delete")
+    public String deleteGet(@PathVariable("id") int id){
+        subjectMtMService.delete(id);
+        return "redirect:/mtm/subject";
+    }
 }

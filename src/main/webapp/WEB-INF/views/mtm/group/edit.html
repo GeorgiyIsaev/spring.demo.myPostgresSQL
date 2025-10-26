@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<a href="/home">Menu</a>
+<hr>
+<h1>Редактировать информацию о группе</h1>
+
+<table>
+  <tr>
+    <td>ID</td>
+    <td>Название</td>
+    <td>Информация</td>
+    <td>Подопытных</td>
+  </tr>
+  <tr>
+    <td th:text="${group.id}">ID</td>
+    <form th:method="PATCH" th:action="@{/mtm/group/{id}/edit(id=${group.getId()})}" th:object="${group}">
+      <td>
+        <input type="text" th:field="*{name}" id="name"/>
+      </td>
+      <td>
+        <input type="text" th:field="*{information}" id="information}"/>
+      </td>
+
+      <td>
+        <div th:if="${not #lists.isEmpty(group.subjects)}">
+          <a th:href="@{/mtm/group/{id}(id=${group.getId()})}"
+             th:text="${group.subjects.size()}">Количество</a>
+        </div>
+      </td>
+      <td>
+        <input type="submit" value="Update!"/>
+      </td>
+    </form>
+  </tr>
+</table>
+</form>
+<hr>
+<h2>Подопытные в группе</h2>
+<table>
+  <tr>
+    <td>ID</td>
+    <td>Имя</td>
+    <td>Username</td>
+    <td>Вес</td>
+    <td>Участвует</td>
+  </tr>
+  <tr th:each="subject : ${subjects}">
+    <td th:text="${subject.id}">ID</td>
+    <td th:text="${subject.firstName}">Информация</td>
+    <td th:text="${subject.usernameId}">Дата</td>
+    <td th:text="${subject.weight}">Вес</td>
+    <td>
+      <div th:if="${not #lists.isEmpty(subject.groupResearchMtMS)}">
+        <a th:href="@{/mtm/subject/{id}(id=${subject.getId()})}"
+           th:text="${'Групп: '+  subject.groupResearchMtMS.size()}">Количество</a>
+      </div>
+    </td>
+    <td>
+      <a th:href="@{/mtm/subject/{id}/edit(id=${subject.getId()})}"
+      >Изменить</a>
+    </td>
+    <td>
+      <a th:href="@{/mtm/subject/{id}/delete(id=${subject.getId()})}"
+      >Удалить</a>
+    </td>
+    <td>
+      <a th:href="@{/mtm/subject/{id}/add(id=${subject.getId()})}"
+      >Добавить группу</a>
+    </td>
+
+  </tr>
+</table>
+
+</body>
+</html>
