@@ -1,6 +1,5 @@
 package spring.demo.myPostgresSQL.manyToOne.service;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
 import org.springframework.stereotype.Service;
 import spring.demo.myPostgresSQL.manyToOne.data.RecordingMtO;
 import spring.demo.myPostgresSQL.manyToOne.data.SubjectMtO;
@@ -42,9 +41,29 @@ public class MtoSubjectAndRecordingService {
     public SubjectMtO findSubjectById(int index){
         return subjectMtORepository.findById(index).get();
     }
+    public RecordingMtO findRecordingById(int index){
+        return recordingMtORepository.findById(index).get();
+    }
 
     public void deleteSubject(int index){
         SubjectMtO subjectMtO = subjectMtORepository.findById(index).get();
         subjectMtORepository.delete(subjectMtO);
+    }
+
+    public void updateRecording(int id, RecordingMtO recordingMtO) {
+        RecordingMtO findRecording =  recordingMtORepository.findById(id).get();
+        findRecording.setInfo(recordingMtO.getInfo());
+        findRecording.setFixationTime(recordingMtO.getFixationTime());
+
+        System.out.println(recordingMtO);
+        System.out.println(recordingMtO.getSubject());
+
+        recordingMtORepository.save(findRecording);
+    }
+
+    public void deleteRecording(int index){
+        RecordingMtO recordingMtO = recordingMtORepository.findById(index).get();
+        recordingMtORepository.delete(recordingMtO);
+
     }
 }

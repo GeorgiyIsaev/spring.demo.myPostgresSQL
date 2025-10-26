@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"xmlns:th="http://thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
@@ -8,7 +8,21 @@
 <a href="/home">Menu</a>
 <hr>
 <h1>Редактирование записи</h1>
+<span th:text="${'Субъект: ' + #objects.nullSafe(recording.getSubject(), 'Без субъекта')}"></span>
+<div th:if="${recording.getSubject()}">
+    <a th:href="@{/mto/subject/{id}(id=${recording.getSubject().getId()})}"
+       th:text="${recording.getSubject()}">user</a>
+</div>
+<hr>
 
-
+<form th:method="PATCH" th:action="@{/mto/recording/{id}(id=${recording.getId()})}" th:object="${recording}">
+    <label for="info">Enter info: </label>
+    <input type="text" th:field="*{info}" id="info"/>
+    <br/>
+    <label for="fixationTime">Enter fixationTime: </label>
+    <input type="text" th:field="*{fixationTime}" id="fixationTime"/>
+    <br/>
+    <input type="submit" value="Update!"/>
+</form>
 </body>
 </html>

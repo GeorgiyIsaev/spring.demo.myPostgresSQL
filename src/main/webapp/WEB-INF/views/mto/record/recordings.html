@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://thymeleaf.org">
 <head>
+<!--    <link rel="stylesheet" href="./style.css">-->
+<!--    <link rel="stylesheet" href="C:\rep\spring.demo.myPostgresSQL\src\main\webapp\WEB-INF\views\mto\record\style.css">-->
+
     <meta charset="UTF-8">
     <title>Title</title>
 </head>
@@ -8,6 +11,35 @@
 <a href="/home">Menu</a>
 <hr>
 <h1>Все записи</h1>
+<table>
+    <tr>
+        <td>ID</td>
+        <td>Информация</td>
+        <td>Дата</td>
+        <td>Подопытный</td>
 
+    </tr>
+        <tr th:each="recordingT : ${recordings}">
+            <td th:text="${recordingT.getId()}">ID</td>
+            <td th:text="${recordingT.getInfo()}">Информация</td>
+            <td th:text="${recordingT.getFixationTime()}">Дата</td>
+            <td>
+<!--                <span th:text="${recordingT.getSubject()}">2</span>-->
+<!--                <span th:text="${#objects.nullSafe(recordingT.getSubject(), '')}"></span>-->
+                <div th:if="${recordingT.getSubject()}">
+                    <a th:href="@{/mto/subject/{id}(id=${recordingT.getSubject().getId()})}"
+                       th:text="${recordingT.getSubject()}">user</a>
+                </div>
+            </td>
+            <td>
+                    <a th:href="@{/mto/recording/{id}/edit(id=${recordingT.getId()})}"
+                      >Изменить</a>
+            </td>
+            <td>
+                <a th:href="@{/mto/recording/{id}/delete(id=${recordingT.getId()})}"
+                >Удалить</a>
+            </td>
+        </tr>
+</table>
 </body>
 </html>

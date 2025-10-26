@@ -98,13 +98,7 @@ public class SubjectMtO {
 
     @Override
     public String toString() {
-        return "SubjectMtO{" +
-                "id=" + id +
-                ", usernameId='" + usernameId + '\'' +
-                ", firstName='" + firstName + '\'' +
-                ", weight=" + weight +
-              // ", recordings=" + recordings +
-                '}';
+        return  getUsernameId() + " (ID: " + getId() + ")";
     }
 
     public String info(){

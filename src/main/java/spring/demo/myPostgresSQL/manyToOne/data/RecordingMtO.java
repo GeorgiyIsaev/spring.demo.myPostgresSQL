@@ -60,6 +60,10 @@ public class RecordingMtO {
         this.subject = subject;
     }
 
+    public boolean isSubject(){
+        return subject != null;
+    }
+
     public RecordingMtO(Integer id, String info, String fixationTime, SubjectMtO subject) {
         this.id = id;
         this.info = info;
