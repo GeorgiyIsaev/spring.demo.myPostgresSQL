@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<a href="/home">Menu</a>
+<hr>
+<h1>Все группы</h1>
+<a href="/mtm/group/create">Создать новую группу</a>
+<table>
+  <tr>
+    <td>ID</td>
+    <td>Название</td>
+    <td>Информация</td>
+    <td>Подопытных</td>
+  </tr>
+  <tr th:each="group : ${groups}">
+    <td th:text="${group.id}">ID</td>
+    <td th:text="${group.name}">Информация</td>
+    <td th:text="${group.information}">Дата</td>
+    <td>
+      <div th:if="${not #lists.isEmpty(group.subjects)}">
+              <a th:href="@{/mtm/group/{id}(id=${group.getId()})}"
+                 th:text="${group.subjects.size()}">Количество</a>
+      </div>
+    </td>
+    <td>
+      <a th:href="@{/mtm/group/{id}/edit(id=${group.getId()})}"
+      >Изменить</a>
+    </td>
+    <td>
+      <a th:href="@{/mtm/group/{id}/delete(id=${group.getId()})}"
+      >Удалить</a>
+    </td>
+    <td>
+      <a th:href="@{/mtm/group/{id}/add(id=${group.getId()})}"
+      >Добавить подопытного</a>
+    </td>
+  </tr>
+</table>
+
+
+</body>
+</html>

@@ -2,7 +2,9 @@ package spring.demo.myPostgresSQL.manyToMany.service;
 
 import org.springframework.stereotype.Service;
 import spring.demo.myPostgresSQL.manyToMany.data.GroupResearchMtM;
+import spring.demo.myPostgresSQL.manyToMany.data.SubjectMtM;
 import spring.demo.myPostgresSQL.manyToMany.repository.GroupMtMRepository;
+import spring.demo.myPostgresSQL.manyToMany.repository.SubjectMtMRepository;
 
 import java.util.List;
 
@@ -10,19 +12,39 @@ import java.util.List;
 public class GroupMtMService {
 
     public final GroupMtMRepository groupMtMRepository;
+    public final SubjectMtMRepository subjectMtMRepository;
 
-    public GroupMtMService(GroupMtMRepository groupMtMRepository) {
+    public GroupMtMService(GroupMtMRepository groupMtMRepository, SubjectMtMRepository subjectMtMRepository) {
         this.groupMtMRepository = groupMtMRepository;
+        this.subjectMtMRepository = subjectMtMRepository;
     }
 
-    public List<GroupResearchMtM> findALl(){
+    public GroupResearchMtM findById(int id){
+       return groupMtMRepository.findById(id).get();
+    }
+    public List<GroupResearchMtM> findALl() {
         return groupMtMRepository.findAll();
     }
 
-    public GroupResearchMtM findGroup(String nameGroup){
+    public GroupResearchMtM findGroup(String nameGroup) {
         return groupMtMRepository.findByName(nameGroup);
     }
-    public GroupResearchMtM save(GroupResearchMtM groupResearchMtM){
-        return groupMtMRepository.save(groupResearchMtM);
+
+    public GroupResearchMtM save(GroupResearchMtM groupResearchMtM) {
+        if (findGroup(groupResearchMtM.getName()) == null) {
+            return groupMtMRepository.save(groupResearchMtM);
+        }
+        return null;
+    }
+
+    public void addSubjectToID(int idGroup, String usernameId) {
+        SubjectMtM subjectFind = subjectMtMRepository.findByUsernameId(usernameId);
+        GroupResearchMtM groupFind = groupMtMRepository.findById(idGroup).get();
+        if (subjectFind == null) {
+            subjectFind = new SubjectMtM();
+            subjectFind.setUsernameId(usernameId);
+        }
+        groupFind.addSubject(subjectFind);
+        groupMtMRepository.save(groupFind);
     }
 }

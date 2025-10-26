@@ -22,10 +22,10 @@ public class GroupResearchMtM {
     @JoinTable(name = "groups_subjects_mtm",
                 joinColumns = {@JoinColumn(name = "group_id")},
                 inverseJoinColumns = {@JoinColumn(name = "subject_id")})
-    private List<SubjectMtM> subjects;
+    private List<SubjectMtM> subjects = new ArrayList<>();
 
     public GroupResearchMtM() {
-        this.subjects = new ArrayList<>();
+      //  this.subjects = new ArrayList<>();
     }
 
     public GroupResearchMtM(String name, String information) {

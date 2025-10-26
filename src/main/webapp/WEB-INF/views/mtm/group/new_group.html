@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<a href="/home">Menu</a>
+<hr>
+<h1>Создать Групп для MtM</h1>
+
+<form th:method="POST" th:action="@{/mtm/group/create}" th:object="${group}">
+  <label for="name">Enter username: </label>
+  <input type="text" th:field="*{name}" id="name"/>
+  <div style="color:red" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">usernameId error</div>
+  <br/>
+  <label for="information">Enter firstName: </label>
+  <input type="text" th:field="*{information}" id="information"/>
+  <div style="color:red" th:if="${#fields.hasErrors('information')}" th:errors="*{information}">firstName error</div>
+  <br/>
+  <input type="submit" value="Create!"/>
+</form>
+
+</body>
+</html>

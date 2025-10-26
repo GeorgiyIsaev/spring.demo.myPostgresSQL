@@ -10,10 +10,16 @@ import java.util.List;
 
 @Service
 public class SubjectMtMService {
+    public final GroupMtMRepository groupMtMRepository;
     public final SubjectMtMRepository subjectMtMRepository;
 
-    public SubjectMtMService(SubjectMtMRepository subjectMtMRepository) {
+    public SubjectMtMService(GroupMtMRepository groupMtMRepository,
+                             SubjectMtMRepository subjectMtMRepository) {
+        this.groupMtMRepository = groupMtMRepository;
         this.subjectMtMRepository = subjectMtMRepository;
+    }
+    public SubjectMtM findById(int id){
+        return  subjectMtMRepository.findById(id).get();
     }
 
     public List<SubjectMtM> findALl() {
@@ -26,5 +32,20 @@ public class SubjectMtMService {
 
     public SubjectMtM save(SubjectMtM subjectMtM) {
         return subjectMtMRepository.save(subjectMtM);
+    }
+
+    public void addGroupToID(int idSubject, String name) {
+        SubjectMtM subjectMtM = subjectMtMRepository.findById(idSubject).get();
+        GroupResearchMtM groupFind = groupMtMRepository.findByName(name);
+        if(groupFind != null){
+            groupFind.addSubject(subjectMtM);
+            groupMtMRepository.save(groupFind);
+        }
+        else{
+            GroupResearchMtM groupResearchMtM = new GroupResearchMtM();
+            groupResearchMtM.setName(name);
+            groupResearchMtM.addSubject(subjectMtM);
+            groupMtMRepository.save(groupResearchMtM);
+        }
     }
 }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<a href="/home">Menu</a>
+<hr>
+<h1>Все субъекты</h1>
+<a href="/mtm/subject/create">Создать нового подопытного</a>
+<table>
+  <tr>
+    <td>ID</td>
+    <td>Имя</td>
+    <td>Username</td>
+    <td>Вес</td>
+    <td>Участвует</td>
+  </tr>
+  <tr th:each="subject : ${subjects}">
+    <td th:text="${subject.id}">ID</td>
+    <td th:text="${subject.firstName}">Информация</td>
+    <td th:text="${subject.usernameId}">Дата</td>
+    <td th:text="${subject.weight}">Вес</td>
+    <td>
+      <div th:if="${not #lists.isEmpty(subject.groupResearchMtMS)}">
+        <a th:href="@{/mtm/subject/{id}(id=${subject.getId()})}"
+           th:text="${'Групп: '+  subject.groupResearchMtMS.size()}">Количество</a>
+      </div>
+    </td>
+    <td>
+      <a th:href="@{/mtm/subject/{id}/edit(id=${subject.getId()})}"
+      >Изменить</a>
+    </td>
+    <td>
+      <a th:href="@{/mtm/subject/{id}/delete(id=${subject.getId()})}"
+      >Удалить</a>
+    </td>
+    <td>
+      <a th:href="@{/mtm/subject/{id}/add(id=${subject.getId()})}"
+      >Добавить группу</a>
+    </td>
+
+  </tr>
+</table>
+
+
+</body>
+</html>

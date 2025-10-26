@@ -24,7 +24,6 @@ public class MtoSubjectController {
     @GetMapping()
     public String showSubjects(Model model){
         model.addAttribute("subjects", mtoService.findAllSubject());
-        System.out.println("All");
         return "mto/subject/subjects";
     }
 
@@ -75,7 +74,7 @@ public class MtoSubjectController {
         return "mto/subject/new_subject";
     }
     @PostMapping("/subject/create")
-    public String create(@ModelAttribute("person") SubjectMtO subjectMtO,
+    public String create(@ModelAttribute("subject") SubjectMtO subjectMtO,
                          BindingResult bindingResult){
 //        if(bindingResult.hasErrors()){
 //            return  "mto/subject/new_subject";
