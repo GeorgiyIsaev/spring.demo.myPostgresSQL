@@ -107,7 +107,6 @@ public class SubjectMtO {
                 "(USERNAME: " +
                 getUsernameId() + ") Записей: " +
                 getRecordings().size() + " шт."
-
                 ;
     }
 }

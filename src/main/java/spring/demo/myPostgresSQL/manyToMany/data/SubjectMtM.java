@@ -19,7 +19,7 @@ public class SubjectMtM {
     @Column(name = "weight")
     private Integer weight;
 
-    @ManyToMany(mappedBy = "subjects", fetch = FetchType.EAGER )
+    @ManyToMany(mappedBy = "subjects", fetch = FetchType.EAGER)
     private List<GroupResearchMtM> groupResearchMtMS;
 
     public SubjectMtM() {
@@ -88,7 +88,6 @@ public class SubjectMtM {
                 ", usernameId='" + usernameId + '\'' +
                 ", firstName='" + firstName + '\'' +
                 ", weight=" + weight +
-               // ", groupResearchMtMS=" + groupResearchMtMS +
                 '}';
     }
 

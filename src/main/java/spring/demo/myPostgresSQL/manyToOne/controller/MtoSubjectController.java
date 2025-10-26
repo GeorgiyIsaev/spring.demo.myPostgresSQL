@@ -27,21 +27,9 @@ public class MtoSubjectController {
         return "mto/subject/subjects";
     }
 
-
-//    @GetMapping("/record/{id}")
-//    public String indexSubject(@PathVariable("id") int id,
-//                               Model model){
-//
-//
-//        return "mto/record/index";
-//    }
-
     @GetMapping("/subject/{id}")
     public String indexRecord(@PathVariable("id") int id,
                               Model model){
-        //человек по id
-        System.out.println("id");
-
         SubjectMtO subjectMtO =  mtoService.findSubjectById(id);
         model.addAttribute("subject", subjectMtO);
         model.addAttribute("recordings", subjectMtO.getRecordings());
@@ -60,10 +48,10 @@ public class MtoSubjectController {
     public String updateSubject(@PathVariable("id") int id,
                          @ModelAttribute("subject") SubjectMtO subjectMtO,
                          BindingResult bindingResult){
-//        System.out.println("UP");
-//        if(bindingResult.hasErrors()){
-//            return  "mto/subject/edit"";
-//        }
+
+        if(bindingResult.hasErrors()){
+            return  "mto/subject/edit";
+        }
         mtoService.save(subjectMtO);
         return "redirect:/mto";
     }
@@ -76,9 +64,9 @@ public class MtoSubjectController {
     @PostMapping("/subject/create")
     public String create(@ModelAttribute("subject") SubjectMtO subjectMtO,
                          BindingResult bindingResult){
-//        if(bindingResult.hasErrors()){
-//            return  "mto/subject/new_subject";
-//        }
+        if(bindingResult.hasErrors()){
+            return  "mto/subject/new_subject";
+        }
         mtoService.save(subjectMtO);
         return "redirect:/mto";
     }
@@ -103,12 +91,10 @@ public class MtoSubjectController {
             @PathVariable("id") int idSubject,
             @ModelAttribute("person") RecordingMtO recordingMtO,
             BindingResult bindingResult){
-//        SubjectMtO subjectMtO =  mtoService.findSubjectById(id);
-//        subjectMtO.addRecording(recordingMtO);
-//        if(bindingResult.hasErrors()){
-//            return  "mto/subject/new_subject";
-//        }
-       // mtoService.save(subjectMtO);
+
+        if(bindingResult.hasErrors()){
+            return  "mto/record/new_record";
+        }
         mtoService.addRecordingToSubject(idSubject, recordingMtO);
         return "redirect:/mto";
     }

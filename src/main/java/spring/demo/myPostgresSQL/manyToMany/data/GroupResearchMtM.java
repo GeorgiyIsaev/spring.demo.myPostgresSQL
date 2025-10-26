@@ -25,13 +25,11 @@ public class GroupResearchMtM {
     private List<SubjectMtM> subjects = new ArrayList<>();
 
     public GroupResearchMtM() {
-      //  this.subjects = new ArrayList<>();
     }
 
     public GroupResearchMtM(String name, String information) {
         this.name = name;
         this.information = information;
-        this.subjects = new ArrayList<>();
     }
 
     public GroupResearchMtM(Integer id, String name, String information, List<SubjectMtM> subjects) {
@@ -83,7 +81,6 @@ public class GroupResearchMtM {
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", information='" + information + '\'' +
-                //", subjects=" + subjects +
                 '}';
     }
 }

@@ -51,11 +51,7 @@ public class SubjectMtMService {
     }
 
     public void update(SubjectMtM subjectMtM) {
-       // System.out.println(subjectMtM);
-       // System.out.println(subjectMtM.getGroupResearchMtMS());
         SubjectMtM subjectFind = subjectMtMRepository.findById(subjectMtM.getId()).get();
-        //System.out.println(subjectFind);
-        //System.out.println(subjectFind.getGroupResearchMtMS());
         subjectFind.setUsernameId(subjectMtM.getUsernameId());
         subjectFind.setFirstName(subjectMtM.getFirstName());
         subjectFind.setWeight(subjectMtM.getWeight());

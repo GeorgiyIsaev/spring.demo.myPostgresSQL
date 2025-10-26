@@ -88,7 +88,7 @@ public class MtmSubjectController {
             BindingResult bindingResult){
         System.out.println("900");
         if(bindingResult.hasErrors()){
-            return  "mtm/subject/edit";
+            return "mtm/subject/edit";
         }
 
         subjectMtMService.update(subjectMtM);

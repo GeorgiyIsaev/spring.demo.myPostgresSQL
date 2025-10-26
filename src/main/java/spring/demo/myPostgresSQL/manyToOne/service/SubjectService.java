@@ -26,7 +26,7 @@ public class SubjectService {
         return subjectMtORepository.save(subject);
     }
 
-    public void t(){
-        subjectMtORepository.findById(1);
+    public SubjectMtO findById(int id){
+        return subjectMtORepository.findById(id).get();
     }
 }

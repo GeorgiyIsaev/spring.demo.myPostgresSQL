@@ -20,7 +20,6 @@ public class MtmGroupController {
     @GetMapping()
     public String showGroup(Model model){
         model.addAttribute("groups", groupMtMService.findALl());
-
         return "mtm/group/groups";
     }
 
@@ -31,7 +30,6 @@ public class MtmGroupController {
         GroupResearchMtM groupResearchMtM = groupMtMService.findById(id);
         model.addAttribute("group", groupResearchMtM);
         model.addAttribute("subjects", groupResearchMtM.getSubjects());
-
         return "mtm/group/show";
     }
 
@@ -91,8 +89,6 @@ public class MtmGroupController {
             return  "mto/group/edit";
         }
         groupMtMService.update(groupResearchMtM);
-
-       //groupMtMService.addSubjectToID(idSubject, subjectMtM.getUsernameId());
         return "redirect:/mtm/group/{id}";
     }
 

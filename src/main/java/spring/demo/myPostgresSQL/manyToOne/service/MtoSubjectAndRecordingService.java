@@ -54,10 +54,6 @@ public class MtoSubjectAndRecordingService {
         RecordingMtO findRecording =  recordingMtORepository.findById(id).get();
         findRecording.setInfo(recordingMtO.getInfo());
         findRecording.setFixationTime(recordingMtO.getFixationTime());
-
-        System.out.println(recordingMtO);
-        System.out.println(recordingMtO.getSubject());
-
         recordingMtORepository.save(findRecording);
     }
 
@@ -72,8 +68,6 @@ public class MtoSubjectAndRecordingService {
         recordingMtO.setSubject(subjectMtO);
         recordingMtO.setId(null);
         System.out.println(recordingMtO);
-
-
         recordingMtORepository.save(recordingMtO);
     }
 }
