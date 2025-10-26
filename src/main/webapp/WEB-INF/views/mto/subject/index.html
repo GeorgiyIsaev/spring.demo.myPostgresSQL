@@ -23,6 +23,7 @@
 <!--       th:text="${recording.getInfo()}">user</a>-->
     <p style="display:inline" th:text="${recording.toString()}">VALUE </p>
     <a th:href="@{/mto/recording/{id}/edit(id=${recording.getId()})}">Edit</a>
+    <a th:href="@{/mto/recording/{id}/delete(id=${recording.getId()})}">Delete</a>
 </div>
 
 </body>

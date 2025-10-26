@@ -2,6 +2,9 @@ package spring.demo.myPostgresSQL.manyToOne.data;
 
 import jakarta.persistence.*;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Objects;
 
 @Entity
@@ -15,6 +18,13 @@ public class RecordingMtO {
     @Column(name = "fixation_time")
     private String fixationTime;
 
+    @Column(name = "instant_date")
+    private Instant instantDate;
+    @Column(name = "l_date")
+    private LocalDate localDate;
+    @Column(name = "l_time")
+    private LocalTime time;
+
     @ManyToOne
     @JoinColumn(name = "subject_id")
     private SubjectMtO subject;
@@ -27,6 +37,15 @@ public class RecordingMtO {
         this.fixationTime = fixationTime;
     }
 
+    public RecordingMtO(Integer id, String info, String fixationTime, Instant instantDate, LocalDate localDate, LocalTime time, SubjectMtO subject) {
+        this.id = id;
+        this.info = info;
+        this.fixationTime = fixationTime;
+        this.instantDate = instantDate;
+        this.localDate = localDate;
+        this.time = time;
+        this.subject = subject;
+    }
 
     public Integer getId() {
         return id;
@@ -64,11 +83,28 @@ public class RecordingMtO {
         return subject != null;
     }
 
-    public RecordingMtO(Integer id, String info, String fixationTime, SubjectMtO subject) {
-        this.id = id;
-        this.info = info;
-        this.fixationTime = fixationTime;
-        this.subject = subject;
+    public Instant getInstantDate() {
+        return instantDate;
+    }
+
+    public void setInstantDate(Instant instantDate) {
+        this.instantDate = instantDate;
+    }
+
+    public LocalDate getLocalDate() {
+        return localDate;
+    }
+
+    public void setLocalDate(LocalDate localDate) {
+        this.localDate = localDate;
+    }
+
+    public LocalTime getTime() {
+        return time;
+    }
+
+    public void setTime(LocalTime time) {
+        this.time = time;
     }
 
     @Override

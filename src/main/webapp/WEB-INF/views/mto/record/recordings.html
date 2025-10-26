@@ -18,6 +18,10 @@
         <td>Дата</td>
         <td>Подопытный</td>
 
+        <td>___LocalDate___</td>
+        <td>____LocalTime___</td>
+        <td>_____INSTANT______</td>
+
     </tr>
         <tr th:each="recordingT : ${recordings}">
             <td th:text="${recordingT.getId()}">ID</td>
@@ -31,6 +35,10 @@
                        th:text="${recordingT.getSubject()}">user</a>
                 </div>
             </td>
+
+            <td th:text="${recordingT.localDate}">Дата3</td>
+            <td th:text="${recordingT.time}">Дата4</td>
+            <td th:text="${recordingT.instantDate}">Дата2</td>
             <td>
                     <a th:href="@{/mto/recording/{id}/edit(id=${recordingT.getId()})}"
                       >Изменить</a>

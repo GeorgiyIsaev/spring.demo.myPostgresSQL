@@ -6,6 +6,9 @@ import spring.demo.myPostgresSQL.manyToOne.data.SubjectMtO;
 import spring.demo.myPostgresSQL.manyToOne.repository.RecordingMtORepository;
 import spring.demo.myPostgresSQL.manyToOne.repository.SubjectMtORepository;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -47,6 +50,9 @@ public class MtoSubjectAndRecordingService {
 
     public void deleteSubject(int index){
         SubjectMtO subjectMtO = subjectMtORepository.findById(index).get();
+        for(RecordingMtO recordingMtO : subjectMtO.getRecordings()){
+            recordingMtORepository.delete(recordingMtO);
+        }
         subjectMtORepository.delete(subjectMtO);
     }
 
@@ -54,6 +60,10 @@ public class MtoSubjectAndRecordingService {
         RecordingMtO findRecording =  recordingMtORepository.findById(id).get();
         findRecording.setInfo(recordingMtO.getInfo());
         findRecording.setFixationTime(recordingMtO.getFixationTime());
+        findRecording.setInstantDate(Instant.now());
+        findRecording.setTime(LocalTime.now());
+        findRecording.setLocalDate(LocalDate.now());
+
         recordingMtORepository.save(findRecording);
     }
 
